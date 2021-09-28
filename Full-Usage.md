@@ -2,6 +2,7 @@
 This page contains the entire explanation for Using Reflex for
 * Server - Client Communication
 * Server - Server Communication
+* Communication between two scripts of the same type (LocalScript or Script)
 * How auto detection works
 
 ## Server - Client Communication
@@ -43,5 +44,17 @@ end
 ```lua
 Reflex.Server.MyAwesomeFunction("hi!")
 ```
+## Communication between two scripts of the same type
+**First Script or LocalScript: (Listening)**
+```lua
+Reflex.Self.MyAwesomeFunction = function()
+  -- Run your code here
+end
+```
+**Second Script or LocalScript: (Calling)**
+```lua
+Reflex.Self.MyAwesomeFunction("hi!")
+```
+Reflex.Self.M
 ## Notes
 * During Server - Client Communication, Reflex will automatically detect whether you're trying to fire to a Client or to all Clients depending on if the 1st value is a `Player` object when calling functions, this may be an issue if you're trying to fire to all clients but with a `Player` object as the 1st item, if it is an issue to you, then you're free to start a GitHub Issue about it.
