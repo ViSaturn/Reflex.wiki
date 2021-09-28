@@ -55,6 +55,6 @@ end
 ```lua
 Reflex.Self.MyAwesomeFunction("hi!")
 ```
-Reflex.Self.M
+
 ## Notes
 * During Server - Client Communication, Reflex will automatically detect whether you're trying to fire to a Client or to all Clients depending on if the 1st value is a `Player` object when calling functions, this may be an issue if you're trying to fire to all clients but with a `Player` object as the 1st item, if it is an issue to you, then you're free to start a GitHub Issue about it.
